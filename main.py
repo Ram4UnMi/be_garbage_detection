@@ -6,7 +6,7 @@ import os
 
 from utils import predict_image
 
-app = FastAPI(title="YOLOv8 API - Garbage Detection")
+app = FastAPI(title="YOLOv8 Garbage Detection - Local/Ngrok Ready")
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -17,14 +17,12 @@ def root():
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
-    # Simpan file sementara
     file_id = f"{uuid.uuid4()}.jpg"
     file_path = os.path.join(UPLOAD_DIR, file_id)
 
     with open(file_path, "wb") as f:
         f.write(await file.read())
 
-    # Jalankan inference
     detections = predict_image(file_path)
 
     return JSONResponse({

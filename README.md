@@ -1,35 +1,28 @@
-# Garbage Detection Backend (YOLOv8)
+# YOLOv8 Garbage Detection - Local (ngrok friendly)
 
-Backend FastAPI untuk deteksi sampah menggunakan YOLOv8 + model tersimpan di Google Drive.
+## Persiapan
+1. Pastikan kamu punya Python 3.9/3.10.
+2. Clone repo dan masuk folder backend.
 
-## 🚀 Fitur
-- Endpoint `/predict` untuk upload gambar dan mendeteksi objek.
-- Model YOLO otomatis di-download dari Google Drive (pakai gdown).
-- Siap deploy ke Render / Railway / Fly.io.
-
-## 📁 Struktur Project
-backend/
-├─ main.py
-├─ utils.py
-├─ requirements.txt
-├─ Dockerfile
-├─ .gitignore
-└─ README.md
-
-
-## ▶ Jalankan secara lokal
+## Install
 pip install -r requirements.txt
-uvicorn main:app --reload
 
-Endpoint:
-- `http://127.0.0.1:8000/`
-- `http://127.0.0.1:8000/predict`
+## (Opsional) set .env
+Jika ingin override default, buat file `.env` di folder `backend/`:
+GDRIVE_FILE_ID=<file-id>
+CONF_THRESHOLD=0.25
 
-## 🌥 Deploy ke Render (recommended)
-1. Push repo ke GitHub  
-2. Buat layanan baru di Render → pilih "Web Service"  
-3. Deploy dengan Dockerfile (Render auto-detect)  
-4. Environment Variables:  
-   - `GDRIVE_FILE_ID=1ykKcB6XbOsdI1_1SyyPuTZpw_d5RKC02`
 
-Selesai!
+## Jalankan lokal
+Server akan:
+- Mengunduh model dari Drive (jika belum ada) — tunggu sampai muncul log "YOLO model berhasil dimuat".
+- Siap menerima `POST /predict` (form-data `file`).
+
+## Expose dengan ngrok (demo/public)
+1. Install & autentikasi ngrok.
+2. Jalankan: ngrok http 8000
+3. Gunakan URL public ngrok untuk mengakses API, mis:
+`https://abcd-12-34-56-78.ngrok.io/predict`
+
+## Test curl
+curl -X POST "https://<NGROK_URL>/predict" -F "file=@/path/to/test.jpg"
