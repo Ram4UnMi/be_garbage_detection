@@ -3,4 +3,4 @@ uvicorn[standard]
 pillow
 python-multipart
 ultralytics
-google-cloud-storage
+gdown

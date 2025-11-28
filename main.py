@@ -1,27 +1,33 @@
 # main.py
 from fastapi import FastAPI, UploadFile, File
 from fastapi.responses import JSONResponse
-import uuid, os
-from utils import predict_image, download_model_from_gcs
+import uuid
+import os
 
-app = FastAPI()
+from utils import predict_image
 
-# ensure model (download at cold-start)
-download_model_from_gcs()
+app = FastAPI(title="YOLOv8 API - Garbage Detection")
 
-UPLOAD_FOLDER = "uploads"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+UPLOAD_DIR = "uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+@app.get("/")
+def root():
+    return {"message": "YOLOv8 Garbage Detection API is running."}
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
+    # Simpan file sementara
     file_id = f"{uuid.uuid4()}.jpg"
-    path = os.path.join(UPLOAD_FOLDER, file_id)
-    with open(path, "wb") as f:
+    file_path = os.path.join(UPLOAD_DIR, file_id)
+
+    with open(file_path, "wb") as f:
         f.write(await file.read())
 
-    detections = predict_image(path, conf=0.25)
-    return JSONResponse({"file": file_id, "detections": detections})
+    # Jalankan inference
+    detections = predict_image(file_path)
 
-@app.get("/health")
-def health():
-    return {"status":"ok"}
+    return JSONResponse({
+        "file": file_id,
+        "detections": detections
+    })
