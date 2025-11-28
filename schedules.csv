@@ -1,0 +1,35 @@
+schedule_id (PK),region_id,region_name,subregion,waste_category,pickup_day,pickup_week_pattern,notes,start_date,end_date,language
+1,1,Hokkaido,Sapporo (Chuo-ku),Bakar,Selasa,every_week,Wajib kantong kuning berbayar,1/1/2024,12/31/9999,id
+2,1,Hokkaido,Sapporo (Chuo-ku),Bakar,Jumat,every_week,Wajib kantong kuning berbayar,1/1/2024,12/31/9999,id
+3,1,Hokkaido,Sapporo (Chuo-ku),Daur Ulang,Rabu,every_week,Pisahkan kaleng dan botol,1/1/2024,12/31/9999,id
+4,1,Hokkaido,Sapporo (Chuo-ku),Non-bakar,Senin,4th_week,Benda tajam harus dibungkus,1/1/2024,12/31/9999,id
+5,2,Miyagi,Sendai (Aoba-ku),Bakar,Senin,every_week,Sebelum jam 08:30 pagi,1/1/2024,12/31/9999,id
+6,2,Miyagi,Sendai (Aoba-ku),Plastik,Kamis,every_week,Hanya plastik bersih & kering,1/1/2024,12/31/9999,id
+7,2,Miyagi,Sendai (Aoba-ku),Daur Ulang,Rabu,alternate_week,Botol dan Kaleng,1/1/2024,12/31/9999,id
+8,3,Tokyo,Shinjuku,Bakar,Selasa,every_week,Kantong transparan disarankan,1/1/2024,12/31/9999,id
+9,3,Tokyo,Shinjuku,Bakar,Jumat,every_week,Kantong transparan disarankan,1/1/2024,12/31/9999,id
+10,3,Tokyo,Shinjuku,Daur Ulang,Sabtu,every_week,Bilas bersih (botol/kaleng),1/1/2024,12/31/9999,id
+11,3,Tokyo,Shinjuku,Non-bakar,Selasa,2nd_4th_week,"Keramik, kaca, logam kecil",1/1/2024,12/31/9999,id
+12,4,Kanagawa,Yokohama (Naka-ku),Bakar,Selasa,every_week,Keluarkan sebelum jam 8 pagi,1/1/2024,12/31/9999,id
+13,4,Kanagawa,Yokohama (Naka-ku),Bakar,Sabtu,every_week,Keluarkan sebelum jam 8 pagi,1/1/2024,12/31/9999,id
+14,4,Kanagawa,Yokohama (Naka-ku),Plastik,Rabu,every_week,Kaset video dipisah,1/1/2024,12/31/9999,id
+15,4,Kanagawa,Yokohama (Naka-ku),Daur Ulang,Senin,every_week,Termasuk karton susu,1/1/2024,12/31/9999,id
+16,5,Aichi,Nagoya (Naka-ku),Bakar,Senin,every_week,Hanya kantong khusus kota,1/1/2024,12/31/9999,id
+17,5,Aichi,Nagoya (Naka-ku),Bakar,Kamis,every_week,Hanya kantong khusus kota,1/1/2024,12/31/9999,id
+18,5,Aichi,Nagoya (Naka-ku),Daur Ulang,Rabu,every_week,Tersedia stasiun pemilahan,1/1/2024,12/31/9999,id
+19,5,Aichi,Nagoya (Naka-ku),Plastik,Rabu,every_week,Kantong khusus sumber daya,1/1/2024,12/31/9999,id
+20,6,Kyoto,Kyoto (Nakagyo-ku),Bakar,Senin,every_week,Kantong kuning khusus,1/1/2024,12/31/9999,id
+21,6,Kyoto,Kyoto (Nakagyo-ku),Bakar,Kamis,every_week,Kantong kuning khusus,1/1/2024,12/31/9999,id
+22,6,Kyoto,Kyoto (Nakagyo-ku),Plastik,Jumat,every_week,Kantong transparan,1/1/2024,12/31/9999,id
+23,6,Kyoto,Kyoto (Nakagyo-ku),Daur Ulang,Selasa,alternate_week,Karton harus dilipat,1/1/2024,12/31/9999,id
+24,7,Osaka,Osaka (Kita-ku),Bakar,Selasa,every_week,Transparan/Semi-transparan,1/1/2024,12/31/9999,id
+25,7,Osaka,Osaka (Kita-ku),Bakar,Jumat,every_week,Transparan/Semi-transparan,1/1/2024,12/31/9999,id
+26,7,Osaka,Osaka (Kita-ku),Daur Ulang,Rabu,every_week,Termasuk botol PET,1/1/2024,12/31/9999,id
+27,7,Osaka,Osaka (Kita-ku),Plastik,Senin,every_week,Tanda daur ulang plastik,1/1/2024,12/31/9999,id
+28,8,Hiroshima,Hiroshima (Naka-ku),Bakar,Senin,every_week,Kantong kertas diperbolehkan,1/1/2024,12/31/9999,id
+29,8,Hiroshima,Hiroshima (Naka-ku),Daur Ulang,Rabu,every_week,Stasiun terpisah,1/1/2024,12/31/9999,id
+30,8,Hiroshima,Hiroshima (Naka-ku),Non-bakar,Jumat,1st_3rd_week,Kantong kuat/tebal,1/1/2024,12/31/9999,id
+31,9,Fukuoka,Fukuoka (Hakata-ku),Bakar,Senin,every_week,Koleksi malam (Sunset-Midnight),1/1/2024,12/31/9999,id
+32,9,Fukuoka,Fukuoka (Hakata-ku),Bakar,Kamis,every_week,Koleksi malam (Sunset-Midnight),1/1/2024,12/31/9999,id
+33,9,Fukuoka,Fukuoka (Hakata-ku),Non-bakar,Rabu,monthly,Koleksi malam,1/1/2024,12/31/9999,id
+34,9,Fukuoka,Fukuoka (Hakata-ku),Daur Ulang,Rabu,every_week,Botol PET dan Kaca,1/1/2024,12/31/9999,id
